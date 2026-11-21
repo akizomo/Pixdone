@@ -64,10 +64,23 @@ export function ModalDialog({
     let id1: number, id2: number;
     id1 = requestAnimationFrame(() => {
       id2 = requestAnimationFrame(() => {
-        const first = panelRef.current?.querySelector<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        first?.focus();
+        const panel = panelRef.current;
+        if (!panel) return;
+        // 中の要素（autoFocus した入力など）がすでにフォーカスを持っているなら奪わない。
+        // 奪うと、iOS ではキーボードが閉じて、開き直せない。
+        if (panel.contains(document.activeElement)) return;
+        // 入力欄があればそこへ。なければ、閉じるボタンではなく本文・操作ボタンの先頭へ。
+        const target =
+          panel.querySelector<HTMLElement>(
+            'input:not([disabled]), textarea:not([disabled]), select:not([disabled])'
+          ) ??
+          panel.querySelector<HTMLElement>(
+            '.pxd-modal-body button:not([disabled]), .pxd-modal-body [href], .pxd-modal-actions button:not([disabled])'
+          ) ??
+          panel.querySelector<HTMLElement>(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+          );
+        target?.focus();
       });
     });
     return () => { cancelAnimationFrame(id1); cancelAnimationFrame(id2); };
