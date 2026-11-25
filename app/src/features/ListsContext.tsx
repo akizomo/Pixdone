@@ -21,6 +21,8 @@ interface ListsDataValue {
   activeListId: string;
   currentList: List | undefined;
   listLimitUpsellOpen: boolean;
+  /** False until the first Firestore result for lists + tasks arrived (avoid empty-state flash). */
+  listsLoaded: boolean;
 }
 
 const ListsDataContext = createContext<ListsDataValue | null>(null);
@@ -77,6 +79,7 @@ export function ListsProvider({ children }: { children: ReactNode }) {
     reorderActiveTasks,
     resetRepeatingTasks,
     listLimitUpsellOpen,
+    listsLoaded,
     closeListLimitUpsell,
   } = useLists();
 
@@ -85,7 +88,8 @@ export function ListsProvider({ children }: { children: ReactNode }) {
     activeListId,
     currentList,
     listLimitUpsellOpen,
-  }), [lists, activeListId, currentList, listLimitUpsellOpen]);
+    listsLoaded,
+  }), [lists, activeListId, currentList, listLimitUpsellOpen, listsLoaded]);
 
   const actionsValue: ListsActionsValue = useMemo(() => ({
     setLists,

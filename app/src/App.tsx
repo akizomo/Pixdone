@@ -951,6 +951,13 @@ function AppContent() {
     return <ExtensionPrivacyPage />;
   }
 
+  /* ---- Native: the splash screen stays up until Firebase Auth resolves. Until then `user` is
+   * still null, so render nothing rather than flashing the logged-out welcome page at a
+   * signed-in user. (Web keeps rendering the landing page immediately — it is public content.) ---- */
+  if (authLoading && !user && pathname === '/' && Capacitor.isNativePlatform()) {
+    return null;
+  }
+
   /* ---- Unauthenticated landing page — rendered standalone, full-width, no app chrome ---- */
   if (!user && pathname === '/') {
     return (

@@ -77,7 +77,7 @@ export function TasksScreen({
   onConsumePendingEditRequest,
   worldSlot,
 }: TasksScreenProps) {
-  const { lists, activeListId, currentList, listLimitUpsellOpen } = useListsData();
+  const { lists, activeListId, currentList, listLimitUpsellOpen, listsLoaded } = useListsData();
   const {
     addTask, updateTask, deleteTask, moveTask,
     reorderActiveTasks, setActiveList, closeListLimitUpsell, setListSortMode,
@@ -565,6 +565,9 @@ export function TasksScreen({
               </div>
             )}
           </div>
+        ) : !listsLoaded && allTasks.length === 0 && !isSmash ? (
+          /* Tasks are still on the way: render nothing instead of flashing "READY?" at returning users. */
+          <div aria-busy="true" />
         ) : allTasks.length === 0 && taskFormMode !== 'add' ? (
           /* AC 14.1: No tasks at all -- "READY?" (vanilla parity: game-start-empty) */
           <div className="game-start-empty">

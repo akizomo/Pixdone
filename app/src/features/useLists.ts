@@ -27,6 +27,9 @@ import { remainingListSlots, type ImportGroup } from '../lib/remindersImport';
 const LEGACY_LISTS_KEY = 'pixdone_lists_v1';
 const LEGACY_ACTIVE_KEY = 'pixdone_active_v1';
 
+/** 一覧・タスクの初回取得を待つ上限。これを過ぎたら空の画面を出してよい（オフライン等）。 */
+const LISTS_LOAD_TIMEOUT_MS = 4000;
+
 /** 完了タスクを保持する日数。これを過ぎたら自動削除。 */
 const COMPLETED_TASK_RETENTION_DAYS = 7;
 
@@ -225,6 +228,10 @@ export function useLists() {
   const [lists, setListsState] = useState<List[]>(() => []);
   const [listLimitUpsellOpen, setListLimitUpsellOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>(() => '');
+  // True once both Firestore subscriptions (lists + tasks) delivered their first result.
+  // Until then the UI must not show the "no tasks" empty state ("READY?") — it would
+  // flash for returning users while their tasks are still on the way.
+  const [listsLoaded, setListsLoaded] = useState(false);
   // Latest lists for callbacks captured earlier (e.g. the toast's undo action
   // holds the uncompleteTask from before completeTask re-rendered).
   const listsRef = useRef(lists);
@@ -278,6 +285,18 @@ export function useLists() {
   /* ---- Firestore sync when authenticated ---- */
   useEffect(() => {
     if (!user) return;
+
+    setListsLoaded(false);
+    let gotLists = false;
+    let gotTasks = false;
+    const markLoadedIfReady = () => {
+      if (gotLists && gotTasks) setListsLoaded(true);
+    };
+    // Safety net: never leave the UI blank if a subscription stays silent (offline, no cache).
+    const loadedTimer = setTimeout(() => setListsLoaded(true), LISTS_LOAD_TIMEOUT_MS);
+    // The tasks snapshot can arrive before the lists snapshot; keep the latest result so the
+    // lists snapshot can attach it instead of dropping it.
+    let latestTasksByList: Record<string, Task[]> = {};
 
     const listsQuery = query(
       collection(db, 'lists'),
@@ -384,7 +403,8 @@ export function useLists() {
           .map((r) => ({
             id: r.id,
             name: r.name,
-            tasks: tasksById.get(r.id) ?? [],
+            tasks: tasksById.get(r.id)
+              ?? (latestTasksByList[r.id] ? orderTasksForList(latestTasksByList[r.id]) : []),
             sortMode: r.sortMode,
             // Mark the chosen inbox even if Firestore doc hasn't persisted kind yet (legacy upgrade case).
             kind: r.id === inboxId ? 'inbox' : r.kind,
@@ -404,6 +424,12 @@ export function useLists() {
         const ordered = inbox ? [inbox, ...rest] : rest;
         return ensureVirtualSmashList(ordered);
       });
+      gotLists = true;
+      markLoadedIfReady();
+    }, (err) => {
+      console.warn('[useLists] lists snapshot error:', err);
+      gotLists = true;
+      markLoadedIfReady();
     });
 
     const tasksQuery = query(
@@ -463,6 +489,7 @@ export function useLists() {
         tasksByList[listId].push(task);
       });
 
+      latestTasksByList = tasksByList;
       setListsState((prev) =>
         prev.map((l) => {
           if (l.id === 'smash-list') return l; // keep local-only
@@ -470,6 +497,8 @@ export function useLists() {
           return { ...l, tasks: orderTasksForList(raw) };
         }),
       );
+      gotTasks = true;
+      markLoadedIfReady();
 
       // Write-back to Firestore (fire-and-forget; optimistic UI already applied).
       for (const r of toResetOnServer) {
@@ -478,9 +507,14 @@ export function useLists() {
         if (r.subtasks) updates.subtasks = r.subtasks;
         updateDoc(ref, updates).catch(() => {});
       }
+    }, (err) => {
+      console.warn('[useLists] tasks snapshot error:', err);
+      gotTasks = true;
+      markLoadedIfReady();
     });
 
     return () => {
+      clearTimeout(loadedTimer);
       unsubLists();
       unsubTasks();
     };
@@ -1103,6 +1137,7 @@ export function useLists() {
     reorderActiveTasks,
     resetRepeatingTasks,
     listLimitUpsellOpen,
+    listsLoaded,
     closeListLimitUpsell: () => setListLimitUpsellOpen(false),
   };
 }

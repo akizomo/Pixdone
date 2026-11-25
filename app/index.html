@@ -7,7 +7,23 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#0A0A22" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&family=PixelMplus10&family=Press+Start+2P&family=DotGothic16&display=swap" rel="stylesheet">
+    <!-- Web fonts load without blocking the first paint (a render-blocking stylesheet stalls the
+         app on a slow network). media="print" + onload swaps it in once it arrives; text uses the
+         fallback font until then (display=swap). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&family=PixelMplus10&family=Press+Start+2P&family=DotGothic16&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&family=PixelMplus10&family=Press+Start+2P&family=DotGothic16&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <title>PixDone</title>
     <meta name="description" content="ピクセル風デザインのタスク管理アプリ。タスクを完了すると楽しい演出とサウンドで「やり切った感」を味わえます。" />
 
@@ -30,14 +46,16 @@
   </head>
   <body>
     <div id="root"></div>
-    <script src="/freeze-effect.js"></script>
-    <script src="/animations.js"></script>
-    <script src="/world/world-engine.js"></script>
-    <script src="/world/agents-engine.js"></script>
-    <script src="/world/arcade/arcade-world.js"></script>
-    <script src="/world/forestbit/forestbit-world.js"></script>
-    <script src="/perfectTimingEffects.js"></script>
-    <script src="/perfectTiming.js"></script>
+    <!-- Effect engines (classic scripts). `defer` keeps their order and still runs them before
+         the app module, but stops them from blocking HTML parsing. -->
+    <script defer src="/freeze-effect.js"></script>
+    <script defer src="/animations.js"></script>
+    <script defer src="/world/world-engine.js"></script>
+    <script defer src="/world/agents-engine.js"></script>
+    <script defer src="/world/arcade/arcade-world.js"></script>
+    <script defer src="/world/forestbit/forestbit-world.js"></script>
+    <script defer src="/perfectTimingEffects.js"></script>
+    <script defer src="/perfectTiming.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
