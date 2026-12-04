@@ -139,6 +139,8 @@
 @media (max-width: 720px) {
   .lp-header__tag { display: none; }
   .lp-header__lang { display: none; }
+  /* The hero already shows the badge right below; keep the mobile header uncluttered. */
+  .lp-header__app-store { display: none; }
 }
 
 /* ── Sections (full-width bands, content capped by .lp-container) ──── */

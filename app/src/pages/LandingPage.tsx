@@ -408,6 +408,7 @@ export function LandingPage({ lang, onChangeLang, onOpenLogin, onOpenSignup }: L
               JA
             </button>
           </div>
+          <AppStoreBadge lang={lang} size="sm" className="lp-header__app-store" />
           <Button variant="ghost" size="sm" onClick={handleLogin}>
             {isJa ? 'ログイン' : 'Log in'}
           </Button>
@@ -628,6 +629,7 @@ export function LandingPage({ lang, onChangeLang, onOpenLogin, onOpenSignup }: L
             <a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms</a>
             <a href="mailto:pixdone@akizony.com">Support</a>
           </div>
+          <AppStoreBadge lang={lang} className="lp-footer__app-store" />
           <a
             href="https://www.producthunt.com/products/pixdone-todo-app-with-pixel-effects?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-pixdone"
             target="_blank"

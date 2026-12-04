@@ -13,3 +13,12 @@
   height: 48px;
   width: auto;
 }
+
+/* Compact bars: clear space comes from the surrounding gap instead of padding. */
+.app-store-badge--sm {
+  padding: 0;
+}
+
+.app-store-badge--sm .app-store-badge__img {
+  height: 40px;
+}
