@@ -1,0 +1,176 @@
+.pq-task {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--pd-color-surface-primary);
+  border: var(--pd-border-base) solid var(--pd-color-border-outline);
+  box-shadow: var(--pd-shadow-pixel-sm);
+  list-style: none;
+  image-rendering: pixelated;
+  transition: transform var(--pd-motion-fast) var(--pd-easing-standard),
+    box-shadow var(--pd-motion-fast) var(--pd-easing-standard),
+    opacity var(--pd-motion-base) var(--pd-easing-standard);
+}
+
+.pq-task:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--pd-shadow-pixel-md);
+  border-color: var(--pd-color-border-interactive);
+}
+
+.pq-task--completing {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Checkbox (matches existing app TaskItem) */
+.pq-task__check-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: -2px 2px -2px -4px;
+  padding: 4px;
+}
+
+.pq-task__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: var(--pd-border-base) solid var(--pd-color-border-outline);
+  background: var(--pd-color-surface-primary);
+  box-shadow: var(--pd-shadow-pixel-sm);
+  cursor: pointer;
+  color: var(--pd-white);
+  font-size: 12px;
+  font-weight: 700;
+  image-rendering: pixelated;
+  transition: transform var(--pd-motion-fast) var(--pd-easing-standard),
+    box-shadow var(--pd-motion-fast) var(--pd-easing-standard),
+    background var(--pd-motion-fast) var(--pd-easing-standard);
+}
+
+.pq-task__check:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--pd-shadow-pixel-md);
+}
+
+.pq-task__check:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.5);
+  background: var(--pd-color-action-primary);
+  border-color: var(--pd-color-action-primary);
+}
+
+.pq-task__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 18px 0 0; /* reserve space for the shortcut kbd */
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.pq-task__body:hover .pq-task__title {
+  color: var(--pd-color-text-accent);
+}
+
+.pq-task__title {
+  display: block;
+  font-family: var(--pd-font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pd-color-text-primary);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pq-task__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--pd-color-text-tertiary);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.pq-task__desc a {
+  color: var(--pd-color-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pq-task__desc a:hover {
+  color: var(--pd-color-action-primary);
+}
+
+.pq-task__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--pd-color-text-tertiary);
+}
+
+.pq-task__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--pd-color-text-info);
+  white-space: nowrap;
+}
+
+.pq-task__badge-icon {
+  font-size: 8px;
+}
+
+.pq-task__list-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--pd-color-text-tertiary);
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pq-task__list-icon {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* Shortcut kbd — top-right corner */
+.pq-task__shortcut {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 14px;
+  padding: 1px 4px;
+  font-family: var(--pd-font-display);
+  font-size: 8px;
+  color: var(--pd-color-text-tertiary);
+  background: var(--pd-color-surface-page-alt);
+  border: var(--pd-border-thin) solid var(--pd-color-border-outline);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.3);
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+}

@@ -140,6 +140,28 @@ Privacy Policy: https://pixdone.vercel.app/privacy.html
 | `pixdone_plus_monthly` | 日本語: `PixDone+ 月額` ／ English: `PixDone+ Monthly` | 日本語: `全テーマ・Rare/Epic・リスト無制限` ／ English: `All themes, Rare/Epic, unlimited lists` |
 | `pixdone_plus_yearly` | 日本語: `PixDone+ 年額` ／ English: `PixDone+ Yearly` | 日本語: `全テーマ・Rare/Epic・リスト無制限` ／ English: `All themes, Rare/Epic, unlimited lists` |
 
+### このバージョンの最新情報（リリースノート）
+
+新しいバージョンのページの「このバージョンの最新情報」に貼る（初回の 1.0 は不要）。数字（「◯秒速く」など）は、実機で確認できるまで入れない。
+
+**1.0.2**（ビルド 13）— 日本語
+
+```text
+・アプリを開いたときの表示を、よりスムーズにしました
+・起動直後に一瞬別の画面が見える現象を修正しました
+・アプリのサイズを小さくしました
+```
+
+**1.0.2**（ビルド 13）— English
+
+```text
+- Made the app feel smoother when it opens
+- Fixed a brief flash of the wrong screen right after launch
+- Reduced the app size
+```
+
+中身: 起動時のウェルカム画面・「READY?」のちらつきの解消、外部フォントと同期スクリプトによる描画待ちの削減、プロモ動画（27MB）の同梱をやめたこと。
+
 ### スクリーンショット（iPhone 6.9インチ: 1320×2868）
 
 2〜10枚。次の6枚構成を提案します（上部に、1行のキャプションを重ねます）。

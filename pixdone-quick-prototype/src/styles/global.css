@@ -1,0 +1,47 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--pd-color-surface-page);
+  color: var(--pd-color-text-primary);
+  font-family: var(--pd-font-body);
+  font-size: var(--pd-font-size-md);
+  line-height: var(--pd-line-height-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--pd-purple-200);
+  color: var(--pd-gray-900);
+}
+
+.pd-pixel {
+  font-family: var(--pd-font-display);
+  image-rendering: pixelated;
+  letter-spacing: 0.02em;
+}

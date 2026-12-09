@@ -1,0 +1,91 @@
+.pq-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 8px;
+  text-align: center;
+}
+
+.pq-empty__char {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+.pq-empty__body {
+  position: absolute;
+  inset: 8px 4px 2px 4px;
+  background: var(--pd-color-text-primary);
+  clip-path: polygon(
+    0 40%, 15% 40%, 15% 20%, 85% 20%, 85% 40%, 100% 40%,
+    100% 80%, 85% 80%, 85% 100%, 15% 100%, 15% 80%, 0 80%
+  );
+  opacity: 0.6;
+}
+
+.pq-empty__z {
+  position: absolute;
+  font-family: var(--pd-font-display);
+  font-size: 10px;
+  color: var(--pd-color-text-tertiary);
+  top: -4px;
+  right: -4px;
+  animation: pq-empty-z 1.6s infinite ease-in-out;
+}
+
+.pq-empty__z--sm {
+  font-size: 8px;
+  top: 0;
+  right: -10px;
+  animation-delay: 0.4s;
+}
+
+@keyframes pq-empty-z {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+.pq-empty__title {
+  font-size: 11px;
+  color: var(--pd-color-text-primary);
+}
+
+.pq-empty__sub {
+  font-size: 10px;
+  color: var(--pd-color-text-tertiary);
+}
+
+.pq-empty__sub kbd {
+  display: inline-block;
+  padding: 0 4px;
+  font-family: var(--pd-font-display);
+  font-size: 9px;
+  background: var(--pd-color-surface-primary);
+  border: var(--pd-border-thin) solid var(--pd-color-border-outline);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.3);
+}
+
+.pq-empty__cta {
+  margin-top: 4px;
+  padding: 6px 10px;
+  font-family: var(--pd-font-display);
+  font-size: 9px;
+  color: var(--pd-white);
+  background: var(--pd-color-action-primary);
+  border: var(--pd-border-base) solid var(--pd-color-text-primary);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.5);
+  cursor: pointer;
+  transition: transform var(--pd-motion-fast) var(--pd-easing-standard);
+}
+
+.pq-empty__cta:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 rgba(25, 29, 36, 0.6);
+}
+
+.pq-empty__cta:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.6);
+}

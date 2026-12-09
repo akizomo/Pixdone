@@ -1,0 +1,42 @@
+.pq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  font-family: var(--pd-font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pd-color-text-secondary);
+  background: var(--pd-color-surface-primary);
+  border: var(--pd-border-base) solid var(--pd-color-border-outline);
+  border-radius: 0;
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.3);
+  transition: transform var(--pd-motion-fast) var(--pd-easing-standard),
+    box-shadow var(--pd-motion-fast) var(--pd-easing-standard);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pq-chip:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 rgba(25, 29, 36, 0.45);
+  color: var(--pd-color-text-primary);
+}
+
+.pq-chip:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.3);
+}
+
+.pq-chip--selected {
+  color: var(--pd-color-text-primary);
+  background: var(--pd-color-action-secondary-hover);
+  border-color: var(--pd-color-action-primary);
+}
+
+.pq-chip__icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1;
+}

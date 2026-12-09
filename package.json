@@ -4,7 +4,8 @@
   "type": "module",
   "main": "api/index.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "build": "rm -rf dist && tsc",
     "check:api-import": "npm run build && node scripts/check-api-import.mjs",
     "start": "node dist/server/index.js",
@@ -25,7 +26,6 @@
     "@types/connect-pg-simple": "^7.0.3",
     "@types/express": "^5.0.3",
     "@types/memoizee": "^0.4.12",
-    "@types/node": "^24.0.13",
     "@types/passport": "^1.0.17",
     "@types/passport-local": "^1.0.38",
     "@types/pg": "^8.20.0",
@@ -49,5 +49,9 @@
     "stripe": "^20.4.1",
     "tsx": "^4.20.3",
     "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "vitest": "^4.1.4"
   }
 }

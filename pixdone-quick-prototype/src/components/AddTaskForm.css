@@ -1,0 +1,159 @@
+.pq-add-task {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--pd-color-surface-primary);
+}
+
+.pq-add-task__title {
+  font-family: var(--pd-font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pd-color-text-primary);
+  padding: 6px 8px;
+  background: var(--pd-color-surface-page-alt);
+  border: var(--pd-border-thin) solid var(--pd-color-border-outline);
+  outline: none;
+}
+
+.pq-add-task__title:focus {
+  border-color: var(--pd-color-border-focus);
+  background: var(--pd-color-surface-primary);
+}
+
+.pq-add-task__desc {
+  font-family: var(--pd-font-body);
+  font-size: 12px;
+  color: var(--pd-color-text-secondary);
+  padding: 6px 8px;
+  background: var(--pd-color-surface-page-alt);
+  border: var(--pd-border-thin) solid var(--pd-color-border-outline);
+  outline: none;
+  resize: vertical;
+  min-height: 44px;
+}
+
+.pq-add-task__desc:focus {
+  border-color: var(--pd-color-border-focus);
+  background: var(--pd-color-surface-primary);
+}
+
+.pq-add-task__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.pq-add-task__capture {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 3px 8px;
+  font-family: var(--pd-font-body);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--pd-color-text-tertiary);
+  background: transparent;
+  border: var(--pd-border-thin) dashed var(--pd-color-border-outline);
+  cursor: pointer;
+  transition: color var(--pd-motion-fast) var(--pd-easing-standard),
+    border-color var(--pd-motion-fast) var(--pd-easing-standard),
+    background var(--pd-motion-fast) var(--pd-easing-standard);
+}
+
+.pq-add-task__capture:hover {
+  color: var(--pd-color-text-accent);
+  border-color: var(--pd-color-action-primary);
+  background: var(--pd-color-action-secondary-hover);
+}
+
+.pq-add-task__capture--on {
+  color: var(--pd-color-text-accent);
+  border: var(--pd-border-thin) solid var(--pd-color-action-primary);
+  background: var(--pd-color-action-secondary-hover);
+}
+
+.pq-add-task__capture--on:hover {
+  color: var(--pd-color-text-danger);
+  border-color: var(--pd-color-border-danger);
+  background: transparent;
+}
+
+.pq-add-task__capture-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  font-family: var(--pd-font-display);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.pq-add-task__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.pq-add-task__delete {
+  margin-right: auto;
+  padding: 5px 10px;
+  font-family: var(--pd-font-display);
+  font-size: 9px;
+  line-height: 1;
+  color: var(--pd-color-text-danger);
+  background: transparent;
+  border: var(--pd-border-base) solid var(--pd-color-border-danger);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.5);
+  cursor: pointer;
+  transition: transform var(--pd-motion-fast) var(--pd-easing-standard);
+}
+
+.pq-add-task__delete:hover {
+  transform: translate(-1px, -1px);
+  background: rgba(232, 93, 93, 0.08);
+}
+
+.pq-add-task__delete:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.5);
+}
+
+.pq-add-task__cancel,
+.pq-add-task__submit {
+  padding: 5px 10px;
+  font-family: var(--pd-font-display);
+  font-size: 9px;
+  line-height: 1;
+  border: var(--pd-border-base) solid var(--pd-color-text-primary);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.5);
+  cursor: pointer;
+  transition: transform var(--pd-motion-fast) var(--pd-easing-standard),
+    box-shadow var(--pd-motion-fast) var(--pd-easing-standard);
+}
+
+.pq-add-task__cancel {
+  background: var(--pd-color-surface-primary);
+  color: var(--pd-color-text-primary);
+}
+
+.pq-add-task__submit {
+  background: var(--pd-color-action-primary);
+  color: var(--pd-white);
+}
+
+.pq-add-task__cancel:hover,
+.pq-add-task__submit:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 rgba(25, 29, 36, 0.6);
+}
+
+.pq-add-task__cancel:active,
+.pq-add-task__submit:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 rgba(25, 29, 36, 0.5);
+}

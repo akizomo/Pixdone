@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=block" rel="stylesheet">
+<style>
+  /* App Store 6.9" canvas: 1320x2868. Brand primary background, like the web promo. */
+  :root {
+    --bg: #7b61ff;
+    --caption: #ffffff;
+    --frame-outer: #c9c9cf;
+    --frame-inner: #0b0b0d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1320px; height: 2868px; overflow: hidden; background: var(--bg); }
+  body { font-family: 'DotGothic16', monospace; color: var(--caption); position: relative; }
+
+  .caption {
+    position: absolute; top: 230px; left: 80px; right: 80px;
+    text-align: center; font-size: 84px; line-height: 1.35; letter-spacing: 0;
+    white-space: pre-line;
+  }
+  body.en .caption { font-size: 80px; }
+
+  /* Phone: bleeds off the bottom edge, as in the template. */
+  .phone {
+    position: absolute; left: 50%; top: 720px; width: 1080px;
+    transform: translateX(-50%);
+    border-radius: 170px; padding: 14px;
+    background: linear-gradient(135deg, #e6e6ea, var(--frame-outer) 40%, #8e8e95 100%);
+    box-shadow: 0 40px 120px rgba(20, 0, 80, 0.35);
+  }
+  .bezel { border-radius: 156px; padding: 30px; background: var(--frame-inner); }
+  .screen { position: relative; border-radius: 126px; overflow: hidden; aspect-ratio: 1320 / 2868; background: #000; }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .island {
+    position: absolute; top: 3.2%; left: 50%; transform: translateX(-50%);
+    width: 30%; height: 3.6%; border-radius: 999px; background: #000;
+  }
+
+  /* Trio layout (themes): three smaller phones, fanned. */
+  body.trio .phone { width: 620px; top: 820px; border-radius: 100px; padding: 9px; }
+  body.trio .bezel { border-radius: 92px; padding: 18px; }
+  body.trio .screen { border-radius: 74px; }
+  body.trio .phone:nth-child(1) { left: 22%; top: 900px; transform: translateX(-50%) rotate(-6deg); z-index: 1; }
+  body.trio .phone:nth-child(2) { left: 50%; top: 780px; z-index: 3; }
+  body.trio .phone:nth-child(3) { left: 78%; top: 900px; transform: translateX(-50%) rotate(6deg); z-index: 2; }
+
+  /* Cards layout (effects collage): cropped effect moments as tilted cards, two staggered columns. */
+  .card {
+    position: absolute; width: 590px;
+    border: 6px solid #ffffff; background: var(--frame-inner);
+    box-shadow: 0 30px 80px rgba(20, 0, 80, 0.45);
+  }
+  .card img { display: block; width: 100%; aspect-ratio: 1320 / 900; object-fit: cover; }
+  .card .label {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 22px; font-size: 40px; color: #ffffff;
+  }
+  .card .tier { font-size: 32px; }
+  .card .tier.epic { color: #f472d0; }
+  .card .tier.rare { color: #60a5fa; }
+  .card:nth-child(1) { left: 50px;  top: 640px;  transform: rotate(-4deg); }
+  .card:nth-child(2) { right: 50px; top: 760px;  transform: rotate(4deg); }
+  .card:nth-child(3) { left: 50px;  top: 1260px; transform: rotate(3deg); }
+  .card:nth-child(4) { right: 50px; top: 1380px; transform: rotate(-3deg); }
+  .card:nth-child(5) { left: 50px;  top: 1880px; transform: rotate(-3deg); }
+  .card:nth-child(6) { right: 50px; top: 2000px; transform: rotate(4deg); }
+</style>
+</head>
+<body>
+<div class="caption" id="caption"></div>
+<div id="phones"></div>
+<script>
+  // ?caption=...&lang=ja|en&img=a.png[,b.png,c.png]
+  // &labels=Name|TIER,... switches to the cards layout (one label per image).
+  const p = new URLSearchParams(location.search);
+  const imgs = (p.get('img') || '').split(',').filter(Boolean);
+  const labels = (p.get('labels') || '').split(',').filter(Boolean);
+  document.body.classList.add(p.get('lang') || 'ja');
+  document.getElementById('caption').textContent = p.get('caption') || '';
+  const holder = document.getElementById('phones');
+  if (labels.length) {
+    imgs.forEach((src, i) => {
+      const [name, tier = ''] = labels[i].split('|');
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<img src="${src}"><div class="label"><span>${name}</span><span class="tier ${tier.toLowerCase()}">${tier}</span></div>`;
+      holder.appendChild(card);
+    });
+  } else {
+    if (imgs.length > 1) document.body.classList.add('trio');
+    for (const src of imgs) {
+      const phone = document.createElement('div');
+      phone.className = 'phone';
+      phone.innerHTML = `<div class="bezel"><div class="screen"><img src="${src}"><div class="island"></div></div></div>`;
+      holder.appendChild(phone);
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@500&family=Noto+Sans+JP:wght@500&display=block" rel="stylesheet">
+<style>
+  /*
+   * App Store creative assets (iOS 27+).
+   *   header : 21:9, 3840x1646, safe area 1646x661 @ (1097, 493)
+   *   search : 3:2,  3840x2560, safe area 2168x1030 @ (836, 765)
+   * Key content (copy, logo, characters) stays inside the safe area; phone and
+   * task cards are decoration and may be cropped. No alpha: opaque background.
+   * Colors mirror the brand / app dark surface (same values as store-screenshots).
+   */
+  :root {
+    --bg: #7b61ff;          /* brand primary (store-screenshots と同じ) */
+    --ink: #17141f;         /* headline dark words */
+    --white: #ffffff;
+    --card-bg: #22212b;
+    --card-border: #3a3947;
+    --card-text: #e8e8ee;
+    --frame-outer: #c9c9cf;
+    --frame-inner: #0b0b0d;
+    --spark-1: #ffd23f;
+    --spark-2: #ff6b3d;
+    --spark-3: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow: hidden; background: var(--bg); }
+  body { position: relative; font-family: 'DotGothic16', monospace; }
+  body.header { width: 3840px; height: 1646px; }
+  body.search { width: 3840px; height: 2560px; }
+
+  img.px { position: absolute; image-rendering: pixelated; display: block; }
+
+  /* Debug overlay: ?guide=1 draws the safe area. */
+  .guide { position: absolute; outline: 6px dashed rgba(255, 0, 0, 0.8); z-index: 99; pointer-events: none; }
+
+  /* ---------- Task cards (app-like dark rows) ---------- */
+  .card {
+    position: absolute; display: flex; align-items: center; gap: 48px;
+    height: 230px; padding: 0 64px;
+    background: var(--card-bg); border: 6px solid var(--card-border); border-radius: 20px;
+    box-shadow: 24px 24px 0 rgba(23, 20, 31, 0.35);
+    font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 500;
+    font-size: 92px; color: var(--card-text); white-space: nowrap;
+  }
+  .card .box { flex: none; width: 104px; height: 104px; border: 8px solid #8a8995; border-radius: 6px; box-shadow: 10px 10px 0 #0f0e14; }
+
+  /* Pixel sparks */
+  .spark { position: absolute; }
+
+  /* ---------- Phone (same frame as store-screenshots) ---------- */
+  .phone {
+    position: absolute; width: 900px; border-radius: 140px; padding: 12px;
+    background: linear-gradient(135deg, #e6e6ea, var(--frame-outer) 40%, #8e8e95 100%);
+    box-shadow: 0 40px 120px rgba(20, 0, 80, 0.35);
+  }
+  .bezel { border-radius: 128px; padding: 26px; background: var(--frame-inner); }
+  .screen { position: relative; border-radius: 102px; overflow: hidden; aspect-ratio: 1320 / 2868; background: #000; }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .island { position: absolute; top: 3.2%; left: 50%; transform: translateX(-50%); width: 30%; height: 3.6%; border-radius: 999px; background: #000; }
+
+  /* ---------- Headline ---------- */
+  .headline { position: absolute; color: var(--ink); line-height: 1.22; white-space: pre; }
+  .headline em { font-style: normal; color: var(--white); }
+  /* Search result: pixel drop shadow so the white words read at small sizes. */
+  .headline.big { line-height: 1.18; }
+  .headline.big em { text-shadow: 0.04em 0.04em 0 var(--ink); }
+  .logo { position: absolute; display: block; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  // ?kind=header|search&lang=ja|en&shot=<file url>&guide=1
+  const p = new URLSearchParams(location.search);
+  const kind = p.get('kind') || 'search';
+  const lang = p.get('lang') || 'ja';
+  const shot = p.get('shot') || '';
+  const S = p.get('sprites') || '../../public';
+  document.body.classList.add(kind, lang);
+  const root = document.getElementById('root');
+
+  const sprite = {
+    green: `${S}/world/forestbit/sprites/agent-forest-bit-0004.png`,
+    cyan: `${S}/world/arcade/sprites/agent-arcade-0001.png`,
+    pink: p.get('pink'),
+    bomb: `${S}/sprites/weapons/bomb.png`,
+    sword: `${S}/sprites/weapons/sword.png`,
+    drone: `${S}/sprites/weapons/drone.png`,
+  };
+  const TASKS = {
+    ja: ['企画書を仕上げる', 'メール返信', '洗濯物をたたむ', '牛乳を買う'],
+    en: ['Finish the proposal', 'Reply to emails', 'Fold the laundry', 'Buy milk'],
+  }[lang];
+  // Two-tone headline: <em> words are white.
+  const HEADLINE = {
+    ja: '<em>「終わった」</em>を、\n<em>一番気持ちいい</em>瞬間に。',
+    en: 'Make <em>smashing tasks</em>\nthe <em>best part</em> of your day.',
+  }[lang];
+
+  const add = (html) => { root.insertAdjacentHTML('beforeend', html); };
+  const img = (src, x, y, size, extra = '') =>
+    add(`<img class="px" src="${src}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;${extra}">`);
+  const card = (text, x, y, w, rot, z = 1) =>
+    add(`<div class="card" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg);z-index:${z}"><span class="box"></span>${text}</div>`);
+  const phone = (x, y, w) =>
+    add(`<div class="phone" style="left:${x}px;top:${y}px;width:${w}px"><div class="bezel"><div class="screen"><img src="${shot}"><div class="island"></div></div></div></div>`);
+  // Square pixel debris burst around (cx, cy).
+  const sparks = (cx, cy, r, n, unit) => {
+    const colors = ['var(--spark-1)', 'var(--spark-2)', 'var(--spark-3)'];
+    let seed = Math.round(cx * 7 + cy * 13);
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + rand() * 0.5;
+      const d = r * (0.55 + rand() * 0.6);
+      const s = unit * (1 + Math.floor(rand() * 2));
+      const x = Math.round((cx + Math.cos(a) * d) / unit) * unit;
+      const y = Math.round((cy + Math.sin(a) * d) / unit) * unit;
+      add(`<div class="spark" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${colors[i % 3]}"></div>`);
+    }
+  };
+  const guide = (x, y, w, h) => { if (p.get('guide')) add(`<div class="guide" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`); };
+
+  if (kind === 'header') {
+    // Safe area 1646x661 @ (1097,493): logo + squad. Cards/sparks outside are decoration.
+    guide(1097, 493, 1646, 661);
+    add(`<img class="logo" src="${S}/pixdone-logo-white.svg" style="left:${1920 - 330}px;top:470px;width:660px">`);
+    // Squad on the baseline at the bottom of the safe area (32px sprites x9 = 288px).
+    const base = 1154, u = 288;
+    img(sprite.bomb, 1250, base - 180, 180);
+    img(sprite.cyan, 1380, base - u, u);
+    img(sprite.green, 1770, base - u - 20, u);
+    img(sprite.sword, 1960, base - 250, 160, 'transform:rotate(10deg)');
+    img(sprite.pink, 2180, base - u, u);
+    // Decoration: cards being smashed on both sides.
+    card(TASKS[0], 2860, 300, 1180, -14, 1);
+    card(TASKS[1], 2960, 700, 1100, 8, 2);
+    card(TASKS[2], -180, 820, 1180, 12, 1);
+    card(TASKS[3], -60, 420, 1050, -9, 2);
+    sparks(2880, 620, 260, 22, 36);
+    sparks(980, 720, 240, 20, 36);
+  } else {
+    // Safe area 2168x1030 @ (836,765) is a guide only: the headline is the hero
+    // here and runs nearly full width, like the Figma reference.
+    guide(836, 765, 2168, 1030);
+    const size = lang === 'ja' ? 300 : 262;
+    add(`<div class="headline big" style="left:220px;top:150px;font-size:${size}px">${HEADLINE}</div>`);
+    add(`<img class="logo" src="${S}/pixdone-logo-white.svg" style="left:3080px;top:190px;width:540px">`);
+    // Phone bleeds off the bottom-left.
+    phone(240, 1130, 980);
+    // Squad bottom-center.
+    const base = 2220, u = 400;
+    img(sprite.bomb, 1400, base - 240, 240);
+    img(sprite.cyan, 1580, base - u, u);
+    img(sprite.green, 2060, base - u - 24, u);
+    img(sprite.sword, 2310, base - 330, 220, 'transform:rotate(10deg)');
+    img(sprite.pink, 2580, base - u, u);
+    img(sprite.drone, 2180, 1080, 440);
+    // Cards stacked and being smashed on the right, cropped by the edge.
+    card(TASKS[0], 2980, 1240, 1400, -12, 1);
+    card(TASKS[1], 2900, 1560, 1400, 9, 2);
+    card(TASKS[2], 3040, 1900, 1400, -6, 3);
+    sparks(2900, 1500, 320, 28, 44);
+  }
+</script>
+</body>
+</html>
