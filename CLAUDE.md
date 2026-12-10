@@ -180,3 +180,12 @@ PixDone は Notion（PM・戦略側）と、このリポジトリ（実装側）
 - `/pricing` へ遷移するときは、必ず `?source=` を付ける（値は `analytics.ts` のユニオン型で管理）。
 - 内部ユーザー（開発者のアカウント）のイベントには `traffic_type: 'internal'` を付ける。この仕組みを外さない。
 - 計測の失敗がアプリの動作に影響しないようにする（`track()` の try/catch を維持）。
+
+## Cloud / Mobile Work Rules (travel)
+See [`docs/TRAVEL_MOBILE.md`](docs/TRAVEL_MOBILE.md).
+- 1 PR = 1 topic. Never push directly to `main`; always branch + PR.
+- Before opening a PR run: `npm run check:api-import` (root) and `cd app && npm run lint && npm test && npm run build`. If something can't pass, say why in the PR body.
+- **Do not run Firebase / Stripe / DB / migration operations during mobile sessions.** Stop and write "needs approval" in the PR instead.
+- Do not touch `secrets/` or environment variables.
+- Capacitor / native-affecting changes: label the PR `needs-device-check`.
+- End each task with a 3-line summary in the PR body: what changed, what was verified, what is unverified.
